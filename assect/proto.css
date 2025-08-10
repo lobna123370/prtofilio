@@ -1,0 +1,233 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* dark mode */
+  --background-primary: #121212;
+  /* الخلفية الأساسية */
+  --background-secondary: #1E1E1E;
+  /* الخلفية الثانوية */
+  --text-primary: #FFFFFF;
+  /* النص الأساسي */
+  --text-secondary: #B0B0B0;
+  /* النص الثانوي */
+  --primary-color: #00FFD1;
+  /* لون تمييزي / رئيسي */
+  --secondary-color: #5C6BC0;
+  /* لون ثانوي مساعد */
+  --button-hover: #00BFA6;
+  /* لون للأزرار Hover */
+  --link-interaction: #82B1FF;
+  /* روابط أو نقاط تفاعل */
+  /* light mode */
+  --background-primary1: #FFFFFF;
+  /* الخلفية الأساسية */
+  --background-secondary1: #F5F5F5;
+  /* الخلفية الثانوية */
+  --text-primary1: #212121;
+  /* النص الأساسي */
+  --text-secondary1: #616161;
+  /* النص الثانوي */
+  --primary-color1: #3D5AFE;
+  /* لون تمييزي / رئيسي */
+  --secondary-color1: #00C853;
+  /* لون ثانوي مساعد */
+  --button-hover1: #1E88E5;
+  /* لون للأزرار Hover */
+  --link-interaction1: #536DFE;
+
+  /* font in En */
+  --font-family: 'inter';
+  --font-size-text-primary: 3.8rem;
+  --font-size-text-secondary: 2.5rem;
+  --font-size-text-body: 1rem;
+  
+
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+ width: 90%;
+  margin: 3rem;
+}
+
+
+.gallery button {
+  list-style: none;
+  width: 60px;
+  border: none;
+  background-color: transparent;
+  font-size: var(--h4-size);
+  height: 30px;
+  color:var(--text-secondary)
+}
+
+.gallery button:hover {
+  background-color: var(--button-hover);
+  border-radius: 10px;
+
+}
+.modle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+   
+  
+  }
+  
+  .box {
+    width: 25rem;
+    height: 25rem;
+    overflow: hidden;
+    transition: 0.4s ease;
+    text-align: center;
+    margin: 3rem 1rem;
+    width: 90%;
+  }
+  
+  .box img {
+    width: 100%;
+    height: 200%;
+    position: relative;
+    overflow: hidden;
+    display: block;
+  }
+  .box ::after{
+    position: absolute;
+content: "";
+width: 100%;
+height: 100%;
+background: rgba(0, 0, 0, 0.6); 
+opacity: 0;
+transition: opacity 0.3s ease;
+z-index: 1;
+top:0;
+left: 0;
+}
+
+@media (min-width: 361px){
+  .filter{
+      font-size: 10px;
+      display: flex;
+      flex-wrap: nowrap;
+  }
+  .box{
+    width: 20rem;
+    height: 25rem;
+  }
+  .box .btn-view{
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+  .filter{
+    font-size: var(--font-size-text-body);
+  }
+  .box img:hover{
+opacity: 1;
+
+  }
+  .box .btn-view{
+position: absolute;
+top: 50%;
+left: 50%;
+width: 8rem;
+height: 3rem;
+background-color: var(--button-hover);
+color: var(--text-primary1);
+font-size: var(--font-size-text-body);
+border-radius: 10px;
+z-index: 2;
+opacity: 0;
+transition: opacity 0.3s ease;
+
+  }
+  .box:hover::after,
+  .box:hover .btn-view {
+    opacity: 1;
+  }
+  .box {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .box img {
+    transition: transform 0.3s ease;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    
+  }
+  .box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 255, 209, 0);
+    transition: background-color 0.3s ease;
+    z-index: 1;
+  }
+
+  .box:hover::before {
+    background-color: rgba(0, 191, 166, 0.15);
+    transform: scale(1.1);
+ 
+    z-index: 1;
+  }
+
+  .view-btn {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 16px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: none;
+    z-index: 2;
+  }
+  
+  .box:hover .view-btn {
+    display: block;
+  }
+  
+ 
+  .lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    display: none;
+    z-index: 999;
+  }
+  
+  .lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+  }
+  
+  .lightbox .close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 30px;
+    color: white;
+    cursor: pointer;
+  }
